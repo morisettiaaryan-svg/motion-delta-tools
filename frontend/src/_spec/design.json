@@ -1,0 +1,217 @@
+{
+  "aesthetic": "uber-inspired",
+  "layout_archetype": "asymmetric-grid",
+  "design_reference": "uber",
+  "fonts": {
+    "display": {
+      "family": "UberMove, UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif",
+      "weights": [
+        600,
+        700,
+        800
+      ]
+    },
+    "body": {
+      "family": "UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif",
+      "weights": [
+        400,
+        500,
+        600
+      ]
+    }
+  },
+  "tokens": {
+    "colors": {
+      "accent": "#0000ee",
+      "bg": "#ffffff",
+      "primary": "#000000",
+      "scheme": "light",
+      "secondary": "#000000",
+      "text": "#000000",
+      "textSecondary": "#5e5e5e"
+    },
+    "typography": {
+      "bodyFont": "UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif",
+      "displayFont": "UberMove, UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif",
+      "fontFamily": "Inter, Helvetica Neue, Arial, sans-serif",
+      "fontType": "sans-serif"
+    },
+    "radii": {
+      "default": "24px on cards, 9999px on buttons",
+      "full": "9999px",
+      "lg": "1rem",
+      "sm": "0.25rem"
+    },
+    "shadows": {
+      "default": "subtle high-elevation shadow on cards and modals",
+      "lg": "0 8px 24px rgba(0,0,0,0.2)",
+      "md": "0 4px 12px rgba(0,0,0,0.15)",
+      "sm": "0 1px 3px rgba(0,0,0,0.1)"
+    },
+    "spacing": {
+      "2xl": "6rem",
+      "lg": "2rem",
+      "md": "1rem",
+      "sm": "0.5rem",
+      "xl": "4rem",
+      "xs": "0.25rem"
+    }
+  },
+  "shared_components": [
+    {
+      "name": "Header",
+      "path": "src/components/Header.jsx",
+      "purpose": "Site branding, navigation, and app download prompt.",
+      "props": []
+    },
+    {
+      "name": "HeroLanding",
+      "path": "src/components/HeroLanding.jsx",
+      "purpose": "Motivate users, immediate brand impression, enable quick user search/interest entry.",
+      "props": []
+    },
+    {
+      "name": "ServiceCategoryGrid",
+      "path": "src/components/ServiceCategoryGrid.jsx",
+      "purpose": "Introduce Kivora's core service offerings at a glance.",
+      "props": []
+    },
+    {
+      "name": "FeaturedRestaurantsCarousel",
+      "path": "src/components/FeaturedRestaurantsCarousel.jsx",
+      "purpose": "Showcase top local restaurants to highlight food delivery vertical.",
+      "props": []
+    },
+    {
+      "name": "GroceryHighlightsGrid",
+      "path": "src/components/GroceryHighlightsGrid.jsx",
+      "purpose": "Drive interest in grocery delivery by spotlighting stores and unique offers.",
+      "props": []
+    },
+    {
+      "name": "HomeServicesGrid",
+      "path": "src/components/HomeServicesGrid.jsx",
+      "purpose": "Highlight trusted home services Kivora facilitates.",
+      "props": []
+    },
+    {
+      "name": "HowItWorksSteps",
+      "path": "src/components/HowItWorksSteps.jsx",
+      "purpose": "Quickly explain Kivora's workflow to new users, reinforcing simplicity/clarity.",
+      "props": []
+    },
+    {
+      "name": "AppDownloadPromotion",
+      "path": "src/components/AppDownloadPromotion.jsx",
+      "purpose": "Drive app downloads for higher user retention and LTV.",
+      "props": []
+    },
+    {
+      "name": "TestimonialsCarousel",
+      "path": "src/components/TestimonialsCarousel.jsx",
+      "purpose": "Build trust and social proof with real user feedback.",
+      "props": []
+    },
+    {
+      "name": "Footer",
+      "path": "src/components/Footer.jsx",
+      "purpose": "Close with brand professionalism and required links, reinforce depth.",
+      "props": []
+    }
+  ],
+  "pages": [
+    {
+      "name": "Home",
+      "route": "/",
+      "file": "src/pages/Home.jsx",
+      "uses": [
+        "Header",
+        "HeroLanding",
+        "ServiceCategoryGrid",
+        "FeaturedRestaurantsCarousel",
+        "GroceryHighlightsGrid",
+        "HomeServicesGrid",
+        "HowItWorksSteps",
+        "AppDownloadPromotion",
+        "TestimonialsCarousel",
+        "Footer"
+      ],
+      "layout_plan": [
+        {
+          "section": "hero",
+          "composition": "Off-center hero on a 12-column grid — content occupies columns 2–7 with deliberate empty cells for tension."
+        },
+        {
+          "section": "offset-features",
+          "composition": "Features placed at alternating horizontal offsets across the grid, with intentional whitespace; no symmetric rows."
+        },
+        {
+          "section": "highlight",
+          "composition": "One dominant feature tile plus smaller supporting tiles around it."
+        },
+        {
+          "section": "proof",
+          "composition": "Stat or logo strip."
+        },
+        {
+          "section": "cta",
+          "composition": "Off-center CTA block aligned to the grid, not centered."
+        }
+      ]
+    }
+  ],
+  "nav_links": [
+    {
+      "label": "Services",
+      "route": "#services"
+    },
+    {
+      "label": "Restaurants",
+      "route": "#restaurants"
+    },
+    {
+      "label": "Grocery",
+      "route": "#grocery"
+    },
+    {
+      "label": "Home Services",
+      "route": "#home-services"
+    },
+    {
+      "label": "How it Works",
+      "route": "#how-it-works"
+    },
+    {
+      "label": "Testimonials",
+      "route": "#testimonials"
+    }
+  ],
+  "footer_links": [
+    {
+      "label": "About",
+      "route": "#about"
+    },
+    {
+      "label": "Careers",
+      "route": "#careers"
+    },
+    {
+      "label": "Services",
+      "route": "#services"
+    },
+    {
+      "label": "Contact",
+      "route": "#contact"
+    },
+    {
+      "label": "Privacy Policy",
+      "route": "#privacy-policy"
+    },
+    {
+      "label": "Terms of Service",
+      "route": "#terms"
+    }
+  ],
+  "auth_pattern": "none",
+  "notes": "TYPOGRAPHY (from the uber design system — use these EXACT family stacks as the CSS font-family; apply via inline style fontFamily or a Tailwind arbitrary value): display \"UberMove, UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif\" for headings/hero, body \"UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif\" for body/labels. These are proprietary/system fonts — do NOT add a Google Fonts \u003clink\u003e; the system fallback baked into the stack is intentional and correct. Never substitute a serif.\n\nDesign DNA: Modern tech startup: Home page and sections use a white ($background) base, soft neutral gradients as supportive backgrounds, with bold gradient accents for calls to action. Headings use geometric display sans-serif, body text is clean sans. Clear typographic hierarchy: display (56px+), heading (32-40px), subheading (22-28px), body (16-18px). Primary color is a blue-to-purple modern gradient. All buttons are high contrast with bold pill shapes and smooth shadow. Margins and paddings use 24-48px rhythm. Card backgrounds use #fafbfc or soft gradients. Icons and images use SVG. All content handoff: Uber Eats, Instacart, and Glovo as references.. Animation: motion backgrounds, visual entrance for cards, gentle fade-up/slide for content on scroll. Interaction: hover/press states on all interactive elements, carousels/steps animate on entry, animated SVG background in hero. Sticky navigation header. Download buttons with tap/hover feedback.. Color scheme: light.\n\nLAYOUT ARCHETYPE: asymmetric-grid — build each page from its layout_plan; do NOT collapse into a centered hero followed by a uniform 3-card grid and footer. A card grid, if used, is at most ONE section among differently-composed sections.\n\nREFERENCE DESIGN SYSTEM: uber — this is THIS project's design system. USE its palette (tokens.colors above are taken from it) and its font stacks. DISTILL its component treatments (buttons, cards, nav), type scale + tracking, spacing rhythm, and depth/shadow system, and match its level of polish. Do NOT fall back to generic defaults (raw Tailwind gray text, #3B82F6 blue, system fonts) or invent an unrelated purple/dark theme. Brief follows:\n\n---\nversion: alpha\nname: Uber-Inspired-design-analysis\ndescription: An inspired interpretation of Uber's design language — a transportation-and-delivery super-app brand whose web surface is a black-and-white duet, framed by a custom geometric display sans, accented by a single signature pill shape (radius 999px) on every interactive element, and decorated only by editorial 4:3 illustrations of riders, drivers, and city objects.\n\ncolors:\n  primary: \"#000000\"\n  on-primary: \"#ffffff\"\n  ink: \"#000000\"\n  body: \"#5e5e5e\"\n  mute: \"#afafaf\"\n  hairline-mid: \"#4b4b4b\"\n  canvas: \"#ffffff\"\n  canvas-soft: \"#efefef\"\n  canvas-softer: \"#f3f3f3\"\n  surface-pressed: \"#e2e2e2\"\n  link: \"#0000ee\"\n  on-dark: \"#ffffff\"\n  black-elevated: \"#282828\"\n\ntypography:\n  display-xxl:\n    fontFamily: UberMove, UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif\n    fontSize: 52px\n    fontWeight: 700\n    lineHeight: 64px\n  display-xl:\n    fontFamily: UberMove, UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif\n    fontSize: 36px\n    fontWeight: 700\n    lineHeight: 44px\n  display-lg:\n    fontFamily: UberMove, UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif\n    fontSize: 32px\n    fontWeight: 700\n    lineHeight: 40px\n  display-md:\n    fontFamily: UberMove, UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif\n    fontSize: 24px\n    fontWeight: 700\n    lineHeight: 32px\n  display-sm:\n    fontFamily: UberMove, UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif\n    fontSize: 20px\n    fontWeight: 700\n    lineHeight: 28px\n  body-lg:\n    fontFamily: UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif\n    fontSize: 18px\n    fontWeight: 500\n    lineHeight: 24px\n  body-md:\n    fontFamily: UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif\n    fontSize: 16px\n    fontWeight: 400\n    lineHeight: 24px\n  body-md-strong:\n    fontFamily: UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif\n    fontSize: 16px\n    fontWeight: 500\n    lineHeight: 20px\n  body-sm:\n    fontFamily: UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif\n    fontSize: 14px\n    fontWeight: 400\n    lineHeight: 20px\n  body-sm-strong:\n    fontFamily: UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif\n    fontSize: 14px\n    fontWeight: 500\n    lineHeight: 16px\n  caption:\n    fontFamily: UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif\n    fontSize: 12px\n    fontWeight: 400\n    lineHeight: 20px\n  button-large:\n    fontFamily: UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif\n    fontSize: 18px\n    fontWeight: 500\n    lineHeight: 24px\n  button-md:\n    fontFamily: UberMoveText, system-ui, Helvetica Neue, Arial, sans-serif\n    fontSize: 16px\n    fontWeight: 500\n    lineHeight: 20px\n\nrounded:\n  none: 0px\n  md: 8px\n  lg: 12px\n  xl: 16px\n  pill: 999px\n  pill-tab: 36px\n  full: 9999px\n\nspacing:\n  xxs: 4px\n  xs: 6px\n  sm: 8px\n  md: 12px\n  lg: 16px\n  xl: 20px\n  2xl: 24px\n  3xl: 32px\n\ncomponents:\n  nav-bar:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-md-strong}\"\n    padding: \"{spacing.lg} {spacing.3xl}\"\n  nav-link:\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-md-strong}\"\n  button-primary:\n    backgroundColor: \"{colors.primary}\"\n    textColor: \"{colors.on-primary}\"\n    typography: \"{typography.button-md}\"\n    rounded: \"{rounded.pill}\"\n    padding: \"{spacing.md} {spacing.md}\"\n  button-secondary:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.button-md}\"\n    rounded: \"{rounded.pill}\"\n    padding: \"{spacing.md} {spacing.md}\"\n  button-subtle:\n    backgroundColor: \"{colors.canvas-soft}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.button-md}\"\n    rounded: \"{rounded.pill}\"\n    padding: \"{spacing.md} {spacing.lg}\"\n  button-floating:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.button-md}\"\n    rounded: \"{rounded.pill}\"\n    padding: \"{spacing.md}\"\n  button-large-rounded:\n    backgroundColor: \"{colors.primary}\"\n    textColor: \"{colors.on-primary}\"\n    typography: \"{typography.button-large}\"\n    rounded: \"{rounded.xl}\"\n    padding: \"{spacing.lg} {spacing.xl}\"\n  button-tab-translucent:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-md-strong}\"\n    rounded: \"{rounded.pill-tab}\"\n  text-input:\n    backgroundColor: \"{colors.canvas-soft}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-md}\"\n    rounded: \"{rounded.none}\"\n    padding: \"{spacing.lg}\"\n  text-input-on-soft:\n    backgroundColor: \"{colors.canvas-softer}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-md}\"\n    rounded: \"{rounded.none}\"\n    padding: \"{spacing.lg}\"\n  card-content:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-md}\"\n    rounded: \"{rounded.xl}\"\n    padding: \"{spacing.2xl}\"\n  card-elevated:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-md}\"\n    rounded: \"{rounded.xl}\"\n    padding: \"{spacing.2xl}\"\n  card-soft-tinted:\n    backgroundColor: \"{colors.canvas-soft}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-md}\"\n    rounded: \"{rounded.xl}\"\n    padding: \"{spacing.2xl}\"\n  promo-card-illustrated:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.display-md}\"\n    rounded: \"{rounded.xl}\"\n    padding: \"{spacing.2xl}\"\n  promo-card-on-dark:\n    backgroundColor: \"{colors.ink}\"\n    textColor: \"{colors.on-dark}\"\n    typography: \"{typography.display-md}\"\n    rounded: \"{rounded.xl}\"\n    padding: \"{spacing.2xl}\"\n  request-form-card:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-md}\"\n    rounded: \"{rounded.xl}\"\n    padding: \"{spacing.lg}\"\n  request-form-input-row:\n    backgroundColor: \"{colors.canvas-soft}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-md}\"\n    rounded: \"{rounded.none}\"\n    padding: \"{spacing.lg}\"\n  category-button:\n    backgroundColor: \"{colors.canvas-soft}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-sm-strong}\"\n    rounded: \"{rounded.pill}\"\n    padding: \"{spacing.sm} {spacing.lg}\"\n  faq-row:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.body-md-strong}\"\n    padding: \"{spacing.lg} 0\"\n  app-download-pill:\n    backgroundColor: \"{colors.ink}\"\n    textColor: \"{colors.on-dark}\"\n    typography: \"{typography.body-md-strong}\"\n    rounded: \"{rounded.pill}\"\n    padding: \"{spacing.md} {spacing.xl}\"\n  hero-band-light:\n    backgroundColor: \"{colors.canvas}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.display-xxl}\"\n    padding: \"{spacing.3xl} {spacing.3xl}\"\n  hero-band-dark:\n    backgroundColor: \"{colors.ink}\"\n    textColor: \"{colors.on-dark}\"\n    typography: \"{typography.display-xxl}\"\n    padding: \"{spacing.3xl} {spaci\n…(brief truncated)\n"
+}

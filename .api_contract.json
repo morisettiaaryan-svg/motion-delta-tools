@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "method": "GET",
+      "path": "/api/service-categories",
+      "auth": false,
+      "purpose": "Fetch the list of main service categories with icon name and description to populate the popular categories section.",
+      "request_body": "N/A",
+      "response": "[{\"id\":1,\"name\":\"Food\",\"icon\":\"meal\",\"description\":\"Order meals from top local restaurants\"}, ...]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/featured-restaurants",
+      "auth": false,
+      "purpose": "Fetch a list of featured restaurants with their images, names, rating, cuisine, delivery time, and delivery fee.",
+      "request_body": "N/A",
+      "response": "[{\"id\":1,\"name\":\"Mama's Kitchen\",\"image_url\":\"string\",\"rating\":4.6,\"cuisine\":\"Italian\",\"delivery_time\":\"30-40 min\",\"delivery_fee\":2.5}]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/featured-groceries",
+      "auth": false,
+      "purpose": "Fetch a list of highlighted grocery stores/items for the grocery highlights section.",
+      "request_body": "N/A",
+      "response": "[{\"id\":1,\"name\":\"Fresh Farm Market\",\"image_url\":\"string\",\"products\":[...],\"special\":\"Organic Selection\"}]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/featured-home-services",
+      "auth": false,
+      "purpose": "Fetch a list of highlighted home services (e.g., cleaning, repairs) for the Home Services section.",
+      "request_body": "N/A",
+      "response": "[{\"id\":1,\"name\":\"Sparkle Clean\",\"image_url\":\"string\",\"service_type\":\"Home Cleaning\",\"description\":\"Top-rated cleaning professionals\"}]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/testimonials",
+      "auth": false,
+      "purpose": "Fetch user testimonials to display in the testimonials section.",
+      "request_body": "N/A",
+      "response": "[{\"id\":1,\"user_name\":\"Emily R.\",\"avatar_url\":\"string\",\"testimonial\":\"Fast delivery every time and always reliable!\"}]"
+    }
+  ]
+}

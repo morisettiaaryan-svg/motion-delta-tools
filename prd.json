@@ -1,0 +1,485 @@
+{
+  "project_metadata": {
+    "project_name": "service-hub-network",
+    "project_category": "Landing page (multi-service tech marketplace)",
+    "description": "Kivora is a multi-service marketplace ecosystem streamlining daily essentials like food delivery, groceries, home services, pharmacy, and more. Its landing page establishes Kivora's brand as fast, reliable, and innovative while introducing service categories, featured content, and app download prompts in a visually-driven, modern format.",
+    "core_purpose": "Deliver an engaging, tech-forward landing page for Kivora, a unified daily service marketplace, to showcase service categories, build trust, and drive app downloads.",
+    "target_audience": "Urban adults and families looking for trusted, fast daily services delivered through a single technology platform.",
+    "key_features": [
+      "Animated hero with abstract graphics, headline, CTA, and search.",
+      "Popular service categories grid with icons and summaries.",
+      "Featured restaurants carousel with images, ratings, and key info.",
+      "Grocery highlights and home service showcases.",
+      "How it Works visual walkthrough.",
+      "App download section with platform links and phone visuals.",
+      "Testimonials slider for social proof.",
+      "Sticky professional header and comprehensive footer."
+    ]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Home",
+        "route": "/",
+        "show_in_nav": true,
+        "nav_order": 1,
+        "purpose": "Kivora's all-in-one, conversion-focused landing page to establish brand and drive app downloads.",
+        "description": "Single-page modern, premium landing layout, max-width centered with generous padding and sharp vertical rhythm. Starts with full-bleed animated hero and primary CTA. Subsequent sections separated by whitespace and soft backgrounds. Each section composed of its own dedicated component. Grid/carousel for dynamic content. All icons and graphics use SVG for sharpness. Responsive down to mobile. Prominent app download CTAs throughout. Footer stays visible on desktop/mobile. No signups, logins, or account screens present (public landing only).",
+        "sections": [
+          "Header",
+          "HeroLanding",
+          "ServiceCategoryGrid",
+          "FeaturedRestaurantsCarousel",
+          "GroceryHighlightsGrid",
+          "HomeServicesGrid",
+          "HowItWorksSteps",
+          "AppDownloadPromotion",
+          "TestimonialsCarousel",
+          "Footer"
+        ],
+        "content_notes": "All major sections are implemented as their own components and stacked in vertical order: HeroLanding (headline, search, animated abstract graphics with continuous subtle motion), ServiceCategoryGrid (category cards with icons), FeaturedRestaurantsCarousel (carousel of restaurant cards), GroceryHighlightsGrid, HomeServicesGrid, HowItWorksSteps (explains Kivora flow), AppDownloadPromotion (app store links and phone visuals), TestimonialsCarousel. The page includes a sticky Header and a professional Footer with all navigational and policy links. All data-driven sections fetch from real backend APIs to ensure dynamism, with loading and graceful fallback states. Layout is fully responsive up to mobile. Typography strictly follows design_dna specification for hierarchy.",
+        "data_needs": [
+          "GET /api/service-categories",
+          "GET /api/featured-restaurants",
+          "GET /api/featured-groceries",
+          "GET /api/featured-home-services",
+          "GET /api/testimonials"
+        ],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "sticky",
+      "position": "top",
+      "style": "inline, minimal, modern",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": [
+        "Download App"
+      ],
+      "links": [
+        {
+          "label": "Services",
+          "route": "#services"
+        },
+        {
+          "label": "Restaurants",
+          "route": "#restaurants"
+        },
+        {
+          "label": "Grocery",
+          "route": "#grocery"
+        },
+        {
+          "label": "Home Services",
+          "route": "#home-services"
+        },
+        {
+          "label": "How it Works",
+          "route": "#how-it-works"
+        },
+        {
+          "label": "Testimonials",
+          "route": "#testimonials"
+        }
+      ]
+    },
+    "theme": {
+      "design_dna": "Modern tech startup: Home page and sections use a white ($background) base, soft neutral gradients as supportive backgrounds, with bold gradient accents for calls to action. Headings use geometric display sans-serif, body text is clean sans. Clear typographic hierarchy: display (56px+), heading (32-40px), subheading (22-28px), body (16-18px). Primary color is a blue-to-purple modern gradient. All buttons are high contrast with bold pill shapes and smooth shadow. Margins and paddings use 24-48px rhythm. Card backgrounds use #fafbfc or soft gradients. Icons and images use SVG. All content handoff: Uber Eats, Instacart, and Glovo as references.",
+      "color_scheme": "light",
+      "primary_color": "linear-gradient(90deg, #4f8cff 0%, #9368fa 100%)",
+      "secondary_color": "#fafbfc",
+      "accent_color": "#ffb94b",
+      "font_family": "Inter, Helvetica Neue, Arial, sans-serif",
+      "font_type": "sans-serif",
+      "border_radius": "24px on cards, 9999px on buttons",
+      "shadow_style": "subtle high-elevation shadow on cards and modals",
+      "animation_style": "motion backgrounds, visual entrance for cards, gentle fade-up/slide for content on scroll",
+      "interaction_style": "hover/press states on all interactive elements, carousels/steps animate on entry, animated SVG background in hero. Sticky navigation header. Download buttons with tap/hover feedback."
+    },
+    "components": [
+      {
+        "component_name": "Header",
+        "type": "layout",
+        "description": "Sticky top navigation bar with company logo left-aligned, navigation links (scroll to sections), and a prominent Download App button on the right. Logo area uses extra white space for premium feel. Responsive layout, white background, bold display font for the logo, airy spacing.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Site branding, navigation, and app download prompt.",
+        "props": []
+      },
+      {
+        "component_name": "HeroLanding",
+        "type": "section",
+        "description": "Full-bleed landing hero with large gradient headline (display font), supporting paragraph, main search bar, primary CTA (bold pill-shaped), and secondary CTA. Includes layered, animated abstract SVG or Lottie-style graphics (shapes, gradients, particles) subtly moving in the background. Centered flexbox vertical stack, with headline and search bar dominating visual space. Background is soft, with gentle gradient overlays for a modern, uplifting effect.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Motivate users, immediate brand impression, enable quick user search/interest entry.",
+        "props": []
+      },
+      {
+        "component_name": "ServiceCategoryGrid",
+        "type": "section",
+        "description": "Responsive grid (3- or 2-column on tablet/mobile) of popular service categories. Each category is a card with rounded corners, soft drop shadow, colored icon (SVG glyph style), name in heading font, short description beneath. Hover/focus effects with subtle scale and shadow increase. Consistently padded and spaced. Fetches data from backend.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Introduce Kivora's core service offerings at a glance.",
+        "props": []
+      },
+      {
+        "component_name": "FeaturedRestaurantsCarousel",
+        "type": "section",
+        "description": "Horizontally-scrollable (swipable on mobile, chevrons on desktop) carousel of restaurant cards. Each card: photo (3:2 clipped), name (heading), cuisine tag, rating (star icon + value), delivery time, delivery fee (chip style). Cards hover-elevate and animate gently in/out. Uses background accent color as card accent. Fetches restaurant data from backend.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Showcase top local restaurants to highlight food delivery vertical.",
+        "props": []
+      },
+      {
+        "component_name": "GroceryHighlightsGrid",
+        "type": "section",
+        "description": "Grid of grocery highlights: store image, name, special offer/tag, top highlighted product thumbnails. Card panels with soft neutral backgrounds, rounded corners, spaced comfortably. Fetches highlighted groceries from backend.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Drive interest in grocery delivery by spotlighting stores and unique offers.",
+        "props": []
+      },
+      {
+        "component_name": "HomeServicesGrid",
+        "type": "section",
+        "description": "Card grid (2-3 columns, responsive) with each card showing a home service (icon, image, name, service type, tagline). Slight color accent on icon. Section separated by ample whitespace, clean dividers. Fetches highlighted services from backend.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Highlight trusted home services Kivora facilitates.",
+        "props": []
+      },
+      {
+        "component_name": "HowItWorksSteps",
+        "type": "section",
+        "description": "Horizontal timeline or stepper (3-4 steps): 'Browse \u0026 Search', 'Choose Service', 'Place Order', 'Track \u0026 Enjoy' with custom icons for each. Heading, explanatory text per step. Light backgrounds, clear visual separation. Animated transitions as user scrolls to section. ",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Quickly explain Kivora's workflow to new users, reinforcing simplicity/clarity.",
+        "props": []
+      },
+      {
+        "component_name": "AppDownloadPromotion",
+        "type": "section",
+        "description": "Section with bold CTA headline, supporting text, buttons with App Store and Google Play logos (svg). Phone screenshot mockups overlapping to side as visual anchor. Gently rounded module with background shade and subtlest border. Responsive row/column switching. Brand colors in CTA button and accent. ",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Drive app downloads for higher user retention and LTV.",
+        "props": []
+      },
+      {
+        "component_name": "TestimonialsCarousel",
+        "type": "section",
+        "description": "Slider with 2-3 testimonial cards visible at once. Each: rounded user avatar, name, testimonial text, light gradient card background, entry/exit motion. Fetches testimonials from backend. Section headline centers above cards. Responsive down to stacked cards on mobile.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Build trust and social proof with real user feedback.",
+        "props": []
+      },
+      {
+        "component_name": "Footer",
+        "type": "layout",
+        "description": "Full-width footer with Kivora logo, essential navigational links (About, Careers, Services, Contact), legal/privacy links inline. Social icons with hover, touchable on mobile. Light background, divided layout for quick scan, extra bottom margin. Consistent with overall minimal/professional style.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Close with brand professionalism and required links, reinforce depth.",
+        "props": []
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "1440px",
+      "spacing": "comfortable, 24-48px between major sections",
+      "footer_links": [
+        {
+          "label": "About",
+          "route": "#about"
+        },
+        {
+          "label": "Careers",
+          "route": "#careers"
+        },
+        {
+          "label": "Services",
+          "route": "#services"
+        },
+        {
+          "label": "Contact",
+          "route": "#contact"
+        },
+        {
+          "label": "Privacy Policy",
+          "route": "#privacy-policy"
+        },
+        {
+          "label": "Terms of Service",
+          "route": "#terms"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/service-categories",
+        "method": "GET",
+        "purpose": "Fetch the list of main service categories with icon name and description to populate the popular categories section.",
+        "request_body": "N/A",
+        "response": "[{\"id\":1,\"name\":\"Food\",\"icon\":\"meal\",\"description\":\"Order meals from top local restaurants\"}, ...]",
+        "auth": false,
+        "used_by": [
+          "ServiceCategoryGrid"
+        ]
+      },
+      {
+        "endpoint": "/api/featured-restaurants",
+        "method": "GET",
+        "purpose": "Fetch a list of featured restaurants with their images, names, rating, cuisine, delivery time, and delivery fee.",
+        "request_body": "N/A",
+        "response": "[{\"id\":1,\"name\":\"Mama's Kitchen\",\"image_url\":\"string\",\"rating\":4.6,\"cuisine\":\"Italian\",\"delivery_time\":\"30-40 min\",\"delivery_fee\":2.5}]",
+        "auth": false,
+        "used_by": [
+          "FeaturedRestaurantsCarousel"
+        ]
+      },
+      {
+        "endpoint": "/api/featured-groceries",
+        "method": "GET",
+        "purpose": "Fetch a list of highlighted grocery stores/items for the grocery highlights section.",
+        "request_body": "N/A",
+        "response": "[{\"id\":1,\"name\":\"Fresh Farm Market\",\"image_url\":\"string\",\"products\":[...],\"special\":\"Organic Selection\"}]",
+        "auth": false,
+        "used_by": [
+          "GroceryHighlightsGrid"
+        ]
+      },
+      {
+        "endpoint": "/api/featured-home-services",
+        "method": "GET",
+        "purpose": "Fetch a list of highlighted home services (e.g., cleaning, repairs) for the Home Services section.",
+        "request_body": "N/A",
+        "response": "[{\"id\":1,\"name\":\"Sparkle Clean\",\"image_url\":\"string\",\"service_type\":\"Home Cleaning\",\"description\":\"Top-rated cleaning professionals\"}]",
+        "auth": false,
+        "used_by": [
+          "HomeServicesGrid"
+        ]
+      },
+      {
+        "endpoint": "/api/testimonials",
+        "method": "GET",
+        "purpose": "Fetch user testimonials to display in the testimonials section.",
+        "request_body": "N/A",
+        "response": "[{\"id\":1,\"user_name\":\"Emily R.\",\"avatar_url\":\"string\",\"testimonial\":\"Fast delivery every time and always reliable!\"}]",
+        "auth": false,
+        "used_by": [
+          "TestimonialsCarousel"
+        ]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "ServiceCategory",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "icon",
+              "type": "string"
+            },
+            {
+              "name": "description",
+              "type": "string"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "name"
+          ]
+        },
+        {
+          "model_name": "Restaurant",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "image_url",
+              "type": "string"
+            },
+            {
+              "name": "rating",
+              "type": "float"
+            },
+            {
+              "name": "cuisine",
+              "type": "string"
+            },
+            {
+              "name": "delivery_time",
+              "type": "string"
+            },
+            {
+              "name": "delivery_fee",
+              "type": "float"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "name",
+            "cuisine"
+          ]
+        },
+        {
+          "model_name": "GroceryHighlight",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "image_url",
+              "type": "string"
+            },
+            {
+              "name": "products",
+              "type": "jsonb"
+            },
+            {
+              "name": "special",
+              "type": "string"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "name"
+          ]
+        },
+        {
+          "model_name": "HomeService",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "image_url",
+              "type": "string"
+            },
+            {
+              "name": "service_type",
+              "type": "string"
+            },
+            {
+              "name": "description",
+              "type": "string"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "service_type"
+          ]
+        },
+        {
+          "model_name": "Testimonial",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "user_name",
+              "type": "string"
+            },
+            {
+              "name": "avatar_url",
+              "type": "string"
+            },
+            {
+              "name": "testimonial",
+              "type": "string"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "user_name"
+          ]
+        }
+      ]
+    },
+    "authentication": {
+      "required": false,
+      "type": "N/A",
+      "providers": [],
+      "protected_apis": null
+    },
+    "external_apis": [],
+    "file_storage": {
+      "required": false,
+      "types": [],
+      "max_size": "5MB"
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React 18+",
+      "routing": "react-router-dom",
+      "styling": "Tailwind CSS v4 + custom gradient classes",
+      "state_management": "React Context for global state; SWR or React Query for API data fetching",
+      "animation": "Framer Motion (motion backgrounds, card/section transitions)",
+      "dependencies": [
+        "react",
+        "react-dom",
+        "react-router-dom",
+        "tailwindcss@^4",
+        "framer-motion"
+      ]
+    },
+    "backend": {
+      "framework": "Go (Gin)",
+      "database": "PostgreSQL",
+      "orm": "GORM",
+      "auth": "N/A",
+      "dependencies": [
+        "gin",
+        "gorm",
+        "pq"
+      ]
+    }
+  }
+}
